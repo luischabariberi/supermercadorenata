@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}PDF Links{% endblock %}</title>
+  <style>
+    :root {
+      --bg: #f4efe8;
+      --surface: #fffdf8;
+      --surface-2: #f8f3ea;
+      --line: #e6ddcf;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --success: #166534;
+      --success-bg: #dcfce7;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(15, 118, 110, 0.12), transparent 28%),
+        linear-gradient(180deg, #faf7f2 0%, var(--bg) 100%);
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 28px auto 40px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .hero,
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 42px rgba(31, 41, 55, 0.07);
+    }
+
+    .hero { padding: 28px; }
+    .panel { padding: 22px; }
+
+    h1, h2, h3 { margin: 0 0 8px; }
+    p { margin: 0; }
+
+    .muted {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    }
+
+    label {
+      display: block;
+      margin: 14px 0 6px;
+      font-weight: 600;
+    }
+
+    input,
+    button {
+      width: 100%;
+      border-radius: 12px;
+      font-size: 15px;
+    }
+
+    input {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      padding: 12px 14px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+      box-shadow: 0 12px 24px rgba(15, 118, 110, 0.16);
+    }
+
+    button.secondary {
+      color: var(--brand-dark);
+      background: #e7f4f2;
+      box-shadow: none;
+    }
+
+    button.danger {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      box-shadow: none;
+    }
+
+    .flash-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .flash {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      line-height: 1.5;
+    }
+
+    .flash.success {
+      color: var(--success);
+      background: var(--success-bg);
+      border-color: #bbf7d0;
+    }
+
+    .flash.error {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border-color: #fecaca;
+    }
+
+    .list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      background: var(--surface-2);
+    }
+
+    .card p {
+      margin-top: 6px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .metrics {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      margin-top: 16px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      padding: 16px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 26px;
+      margin-top: 8px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .actions a,
+    .actions button {
+      width: auto;
+      text-decoration: none;
+      padding-inline: 16px;
+    }
+
+    .inline-form {
+      display: inline;
+    }
+
+    code {
+      font-family: Consolas, monospace;
+      background: #f3f4f6;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <section class="flash-list">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </section>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

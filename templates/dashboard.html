@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Painel de PDFs{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Painel de PDFs com link fixo</h1>
+    <p class="muted">
+      Crie um link publico para cada PDF, acompanhe quantas pessoas abriram e troque o arquivo depois sem mudar a URL.
+      O link publico fica no formato <code>/p/seu-slug</code>.
+    </p>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <h2>Novo PDF</h2>
+      <p class="muted">Envie o arquivo inicial e defina um slug que vai virar o link fixo.</p>
+
+      <form method="post" action="{{ url_for('create_link') }}" enctype="multipart/form-data">
+        <label for="title">Nome interno</label>
+        <input id="title" name="title" type="text" placeholder="Ex.: Catalogo Diario" required>
+
+        <label for="slug">Slug do link</label>
+        <input id="slug" name="slug" type="text" placeholder="Ex.: catalogo-diario" required>
+
+        <label for="pdf_file">Arquivo PDF</label>
+        <input id="pdf_file" name="pdf_file" type="file" accept="application/pdf" required>
+
+        <button type="submit" style="margin-top:16px;">Criar link fixo</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Como funciona</h2>
+      <p class="muted">
+        Quando alguem abre o link publico, o sistema incrementa o contador e exibe o PDF no navegador.
+        Se voce trocar o PDF depois mantendo o mesmo slug, o link continua igual.
+      </p>
+      <div class="metrics">
+        <div class="metric">
+          <span class="muted">Total de links</span>
+          <strong>{{ records|length }}</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Links cadastrados</h2>
+    <p class="muted">Abra cada item para ver contagem, copiar o link publico e substituir o PDF.</p>
+
+    <div class="list" style="margin-top:16px;">
+      {% if records %}
+        {% for record in records %}
+          <article class="card">
+            <h3>{{ record["title"] }}</h3>
+            <p><strong>Link publico:</strong> <a href="{{ url_for('open_pdf', slug=record['slug']) }}" target="_blank">{{ request.host_url.rstrip('/') }}{{ url_for('open_pdf', slug=record['slug']) }}</a></p>
+            <p><strong>Acessos:</strong> {{ record["access_count"] }}</p>
+            <p><strong>Atualizado em:</strong> {{ record["updated_at"] }}</p>
+            <div class="actions">
+              <a class="secondary" href="{{ url_for('manage_link', record_id=record['id']) }}">Gerenciar</a>
+              <a href="{{ url_for('open_pdf', slug=record['slug']) }}" target="_blank">Abrir PDF</a>
+            </div>
+          </article>
+        {% endfor %}
+      {% else %}
+        <article class="card">
+          <p>Nenhum PDF cadastrado ainda.</p>
+        </article>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

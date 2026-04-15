@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Nao encontrado{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Pagina nao encontrada</h1>
+    <p class="muted">
+      O link que voce tentou abrir nao existe mais ou ainda nao foi cadastrado.
+    </p>
+    <div class="actions">
+      <a href="{{ url_for('dashboard') }}" class="secondary">Voltar ao painel</a>
+    </div>
+  </section>
+{% endblock %}

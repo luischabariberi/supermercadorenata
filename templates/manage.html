@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Gerenciar PDF{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>{{ record["title"] }}</h1>
+    <p class="muted">
+      Esse e o painel do link fixo <code>/p/{{ record["slug"] }}</code>. Voce pode trocar o PDF,
+      manter a mesma URL publica e acompanhar quantas pessoas abriram.
+    </p>
+    <div class="actions">
+      <a href="{{ url_for('dashboard') }}" class="secondary">Voltar ao painel</a>
+      <a href="{{ url_for('open_pdf', slug=record['slug']) }}" target="_blank">Abrir link publico</a>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <h2>Editar cadastro</h2>
+      <p class="muted">Se enviar um novo PDF aqui, ele substitui o arquivo atual sem trocar o link.</p>
+
+      <form method="post" action="{{ url_for('update_link', record_id=record['id']) }}" enctype="multipart/form-data">
+        <label for="title">Nome interno</label>
+        <input id="title" name="title" type="text" value="{{ record['title'] }}" required>
+
+        <label for="slug">Slug do link</label>
+        <input id="slug" name="slug" type="text" value="{{ record['slug'] }}" required>
+
+        <label for="pdf_file">Novo PDF</label>
+        <input id="pdf_file" name="pdf_file" type="file" accept="application/pdf">
+
+        <button type="submit" style="margin-top:16px;">Salvar alteracoes</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Estatisticas</h2>
+      <div class="metrics">
+        <div class="metric">
+          <span class="muted">Acessos</span>
+          <strong>{{ record["access_count"] }}</strong>
+        </div>
+        <div class="metric">
+          <span class="muted">Criado em</span>
+          <strong style="font-size:16px;">{{ record["created_at"] }}</strong>
+        </div>
+        <div class="metric">
+          <span class="muted">Ultimo acesso</span>
+          <strong style="font-size:16px;">{{ record["last_accessed_at"] or "Ainda nao acessado" }}</strong>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <p><strong>Link publico:</strong> <a href="{{ url_for('open_pdf', slug=record['slug']) }}" target="_blank">{{ request.host_url.rstrip('/') }}{{ url_for('open_pdf', slug=record['slug']) }}</a></p>
+        <p><strong>Arquivo atual:</strong> {{ record["original_filename"] }}</p>
+      </div>
+
+      <form class="inline-form" method="post" action="{{ url_for('delete_link', record_id=record['id']) }}" onsubmit="return confirm('Deseja remover esse link e o PDF atual?');">
+        <button class="danger" type="submit" style="margin-top:16px;">Excluir link</button>
+      </form>
+    </div>
+  </section>
+{% endblock %}
